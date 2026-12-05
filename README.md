@@ -1,6 +1,6 @@
 # Lumiko Discord Bot
 
-Lumiko is a comprehensive Discord bot for DonutSMP sub-servers with advanced features including ticket system, payment tracking, trust system, XP/leveling, giveaways, and AI-powered support.
+Lumiko is a comprehensive Discord bot for servers with advanced features including ticket system, payment tracking, trust system, XP/leveling, giveaways, and AI-powered support.
 
 ## Features
 
@@ -133,10 +133,10 @@ lumiko-bot/
 npm test
 ```
 
-219 tests — 0 failures.
+1258 tests — 0 failures.
 
 ## License
 
-© 2026 ardaarch. All rights reserved.
+© 2026 Arda Bilen. All rights reserved.
 Source code is made available for viewing purposes only.
 You may not use, copy, modify, or deploy this software without explicit permission.
