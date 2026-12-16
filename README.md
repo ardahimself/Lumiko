@@ -1,142 +1,26 @@
-# Lumiko Discord Bot
+# Lumiko
 
-Lumiko is a comprehensive Discord bot for servers with advanced features including ticket system, payment tracking, trust system, XP/leveling, giveaways, and AI-powered support.
+Lumiko is a hosted Discord bot and web dashboard for running a community. Manage support tickets, moderate your server, and run giveaways from Discord or your browser.
 
-## Features
+## Get started
 
-- **Full Ticket System** — Complete ticket lifecycle with 10 categories, modal-based creation, priorities, staff assignment, and HTML transcripts
-- **Trust & Review System** — User rating system (1–5 stars) with anonymous reviews, trust score tracking, and priority role assignment
-- **XP & Leveling** — Message-based XP with configurable channels, level-up announcements, and rank cards
-- **Giveaway System** — Quick/Daily/Weekly/Custom giveaways with button entry, reroll support, and DM notifications
-- **Moderation Logging** — Message delete/edit, member join/leave/kick, ban/unban logging
-- **Anti-Raid Protection** — Spam detection, join flood protection, automatic actions
-- **Fee Calculator + Discounts** — Dynamic pricing based on trust score and volume
-- **Payment Tracking** — OCR screenshot verification, underpayment detection
-- **Stats & Leaderboard** — Comprehensive stats for users and staff
-- **Server Stats Channels** — Auto-updating voice channels for member counts
+1. Open the [Lumiko website](https://lumiko.ardadev.com/) and select **Add to Discord**.
+2. In your server, run `/setup` as an administrator. Choose the tools and staff roles you want, then review the setup before applying it.
+3. Use `/lumiko` in Discord or open the [web dashboard](https://lumiko.ardadev.com/login) to manage your server.
 
-## Prerequisites
+Want to look around first? Try the [example dashboard](https://lumiko.ardadev.com/dashboard/example) without signing in.
 
-- Node.js 18+
-- Discord Bot Token ([Create here](https://discord.com/developers/applications))
-- OpenAI API Key (for AI auto-responses, optional)
+## What you can do
 
-## Installation
+- **Support:** Set up ticket panels and forms, choose private threads or a separate channel for each support ticket, and collect feedback.
+- **Moderation:** Review cases and staff notes, issue warnings or timeouts, and keep a record of moderation actions.
+- **Community:** Run giveaways, welcome and verify new members, and collect applications.
+- **Premium:** Add raid protection, AI-assisted support, ticket analytics, and optional Minecraft community tools.
 
-1. Clone or navigate to the project directory:
-   ```bash
-   cd path/to/lumiko-bot
-   ```
+Tickets, moderation, and giveaways are available on Free. See the [plans](https://lumiko.ardadev.com/#plans) for the full comparison.
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+## About this repository
 
-3. Configure environment variables:
-   ```bash
-   cp .env.example .env
-   # Windows PowerShell: Copy-Item .env.example .env
-   # Edit .env with your preferred editor
-   ```
-
-4. Set up Discord Bot:
-   - Go to https://discord.com/developers/applications
-   - Create New Application → Bot section
-   - Enable **MESSAGE CONTENT INTENT** under Privileged Gateway Intents
-   - Copy the token → add to `.env` as `DISCORD_TOKEN`
-   - Copy Client ID → add to `.env` as `CLIENT_ID`
-
-5. Deploy slash commands:
-   ```bash
-   npm run deploy
-   ```
-
-6. Start the bot:
-   ```bash
-   npm start
-   ```
-
-## Configuration
-
-### Required Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `DISCORD_TOKEN` | Your Discord bot token |
-| `CLIENT_ID` | Your application's client ID |
-
-### Optional Configuration
-
-| Variable | Description |
-|----------|-------------|
-| `GUILD_ID` | Guild-specific command deployment (faster testing) |
-| `OPENAI_API_KEY` | Enable AI auto-responses |
-| `STAFF_TICKET_CHANNEL` | Channel ID for staff notifications |
-| `STAFF_ROLE_ID` | Role ID for staff permissions |
-
-## Database
-
-Uses SQLite (better-sqlite3). Database is created automatically at `./data/donutsmp.db`.
-
-All tables and migrations are applied on first run.
-
-## Commands
-
-### User Commands
-- `/spawnerprices` — Show current spawner market prices
-- `/review @user [1-5] [comment]` — Rate a user (anonymous option)
-- `/trust @user` — Check a user's trust score
-- `/whoisthat @user` — View all reviews for a user
-- `/rank [user]` — View rank card
-- `/mystats` — Personal statistics
-- `/leaderboard` — Trust + XP leaderboards
-- `/trustinfo` — Trust system info
-- `/giveaway list` — List active giveaways
-
-### Staff Commands
-- `/close` — Select & close ticket with transcript
-- `/add-to-ticket @user` — Add user to ticket thread
-
-### Admin Commands
-- `/panel [channel]` — Create ticket panel
-- `/reviewpanel [channel]` — Create review panel
-- `/config welcome-channel/mod-log/transcript-channel` — Configure channels
-- `/spawnerprices-update` — Update prices via JSON editor
-- `/stats-channel [type] [#channel]` — Auto-update voice channel name
-- `/xp-config` — Configure XP settings
-- `/giveaway start/end/reroll` — Manage giveaways
-- `/antiraid` — Toggle anti-raid system
-- `/clearchat` — Clear messages
-
-## Project Structure
-
-```
-lumiko-bot/
-├── src/
-│   ├── commands/          # Slash commands organized by category
-│   │   ├── admin/
-│   │   ├── tickets/
-│   │   └── stats/
-│   ├── systems/           # Core business logic
-│   ├── database/          # Database layer & migrations
-│   └── utils/             # Utility functions
-├── config/                # JSON config files
-├── index.js               # Main entry point
-├── deploy-commands.js     # Slash command deployer
-└── ARCHITECTURE.md        # Detailed architecture documentation
-```
-
-## Testing
-
-```bash
-npm test
-```
-
-1258 tests — 0 failures.
-
-## License
+Lumiko was previously open source. The current version is a hosted service and is no longer open source. This repository is public for reference and is not a self-hosting distribution.
 
 © 2026 Arda Bilen. All rights reserved.
-Source code is made available for viewing purposes only.
-You may not use, copy, modify, or deploy this software without explicit permission.
